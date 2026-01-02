@@ -1,0 +1,38 @@
+<template>
+    <div class="slds-box slds-theme_default">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_2-of-3">
+                <lightning-input 
+                type="text" 
+                label="Enter some text" 
+                variant = 'label-hidden' 
+                placeholder="Enter the Track"
+                onchange = {changeHandler}
+                required = "True"
+                message-when-value-missing = "Please enter the track to search"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+               <lightning-button 
+               variant="brand" 
+               label="Search" 
+               title="Primary action" 
+               onclick={searchTrack} 
+               class="slds-m-left_x-small"></lightning-button>
+            </div>
+        </div>
+    </div>
+    <template lwc:if ={displayResult}>
+        <div class = "track-container">
+            <div class = "album-info">
+                <img src={trackUrl} alt="Album Cover" class ="album-cover"/>
+                <div class="track-details">
+                    <a href={trackData.external_urls.spotify} target="_blank" class="track-name">{trackData.name}</a>
+                    <p class = "artists">Artist : {artistName}</p>
+                    <p class = "popularity">popularity : {trackData.popularity}</p>
+                    <a href ={trackData.album.external_urls.spotify} target="_blank" class="album-link">{trackData.album.name}</a>
+                    <p class="release-date">Release Date : {trackData.album.release_date}</p>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>
